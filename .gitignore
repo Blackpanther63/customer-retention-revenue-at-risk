@@ -1,0 +1,29 @@
+# Source files and local exports
+/data/raw/
+/data/clean/
+online_retail_II*.xlsx
+online+retail+ii*.zip
+# Local settings and credentials
+.env
+.env.*
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+~$*
+*.local.sql
+/excel/inspection.xlsx
+/excel/outputs/
+/node_modules/
+/.local/
+*.local.json
+/powerbi/**/.pbi/
+/dashboard/**/.pbi/
+/Retention-portfolio.zip
+
+/PROJECT_HISTORY.md
+/PROJECT_NOTES.md
+/*.zip
+/images/phase*
+/images/refresh-error.jpg
+/images/excel.png
+/docs/excel-checks.md

@@ -1,0 +1,21 @@
+Net revenue = SUM(Sales[pence]) / 100
+
+Orders placed = SUM(Sales[orders])
+
+Known buyers = COUNTROWS(Buyers)
+
+Repeat rate = DIVIDE(CALCULATE([Known buyers],Buyers[orders]>=2),[Known buyers])
+
+Personal flags = CALCULATE([Known buyers],Buyers[personal]="Yes")
+
+Revenue exposed = CALCULATE(SUM(Buyers[net]),Buyers[personal]="Yes") / 100
+
+Pilot flags = CALCULATE([Known buyers],Buyers[simple]="Yes")
+
+Pilot exposure = CALCULATE(SUM(Buyers[net]),Buyers[simple]="Yes") / 100
+
+Review revenue = CALCULATE(SUM(Buyers[net]),KEEPFILTERS(Buyers[queue]>0))/100
+
+Active buyers = SUM(Cohorts[active])
+
+Cohort retention = DIVIDE([Active buyers],CALCULATE([Active buyers],Cohorts[age]=0))
