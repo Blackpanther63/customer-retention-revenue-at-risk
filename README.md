@@ -8,19 +8,96 @@ Personal portfolio study of a UK gift retailer using public 2009–2011 data. Th
 
 Giftline is a fictional brand for this study. Download the repository and follow the reproduction steps below to generate local data. For a quick preview, open the screenshots below. The three report pages use native Power BI visuals over custom backgrounds. Use Market to filter the report page and scroll the cohort matrix to compare later months.
 
+[Power BI](#power-bi) | [Excel](#excel) | [MySQL](#mysql) | [Offline gallery with 12 images](docs/gallery.html) | [Manager decision](docs/summary.md) | [Business brief](docs/brief.md) | [Validation](docs/checks.md)
+
+## Power BI
+
+### Sales overview
+
 ![Sales overview](images/giftline-sales.jpg)
 
-[Browse 11 Desktop screenshots offline](docs/gallery.html) · [Customer retention](images/giftline-retention.jpg) · [Review queue](images/giftline-risk.jpg) · [Excel slicers](images/excel-pivot.jpg)
+The UK generated £7.93 million of £9.39 million in annual net sales (84.4%). November reached £1.43 million, up 34.42% from October. Start a small UK pilot and compare equivalent weeks when evaluating it. Both December bars cover partial months, so the final drop cannot establish a fall in demand.
 
-[Manager decision](docs/summary.md) · [Business brief](docs/brief.md) · [12 SQL results](docs/queries.md) · [Reconciliation and Desktop evidence](docs/checks.md)
-
-## Dashboard previews
+### Customer retention
 
 ![Customer retention](images/giftline-retention.jpg)
 
+Of 4,269 known buyers, 2,756 placed at least two orders during the year (64.56%). The other 1,513 made one purchase. In a different time window, 332 of 951 buyers first observed in December 2009 returned the next month (34.91%). Compare cohorts at equal ages and test a separate second-order reminder for one-time buyers.
+
+### Revenue at risk
+
 ![Revenue at risk](images/giftline-risk.jpg)
 
-![Excel pivot analysis](images/excel-pivot.jpg)
+The personal rule flagged 427 buyers with £659,818.04 in past sales. The 90-day rule flagged 554 with £565,813.08. The smaller group accounts for £94,004.96 more because the rules select different buyers. Review frequent buyers who have missed their usual reorder date even if fewer than 90 days have passed.
+
+## Excel
+
+The four views follow the same workbook from the annual summary to the high-value pilot group.
+
+### Manager summary
+
+![Manager summary](images/excel-summary.jpg)
+
+Excel reconciles £9,389,586.49 in net sales, 18,950 orders and 4,269 known buyers with MySQL and Power BI. Query 10 also shows £1,404,825.77 of sales lacked a buyer ID. Keep these transactions in store totals and exclude them from customer targeting.
+
+### Both slicers cleared
+
+![Both slicers cleared](images/excel-pivot.jpg)
+
+With both slicers cleared, the queue contains 620 unique buyers with £822,990.03 in past sales. The two rules share 361 buyers, so adding the two lists would double-count those accounts. Use the combined queue to assign each buyer to one reviewer.
+
+### 90-day pilot
+
+![90-day pilot](images/excel-pilot.jpg)
+
+Selecting Yes under 90 days retains 554 buyers with £565,813.08 in past sales. The remaining 66 buyers account for £257,176.95 and appear only under the personal rule. Keep them on a separate review list so the 90-day pilot can be evaluated consistently.
+
+### High-value pilot buyers
+
+![High-value pilot buyers](images/excel-high-value.jpg)
+
+Adding the High value filter leaves 191 of the 554 pilot buyers (34.5%). They account for £394,898.55, or 69.8% of pilot sales exposure. Start manual checks here. Within this segment, randomly hold back a comparison group to measure whether outreach improves net sales after costs.
+
+## MySQL
+
+This screenshot shows a formatted report of the actual MySQL 8.0.39 output. [Query definitions](sql/analysis.sql) | [All 12 business results](docs/queries.md)
+
+### MySQL repeat rate and risk rules
+
+![MySQL repeat rate and risk rules](images/sql-results.png)
+
+Query 03 confirms the 64.56% repeat rate. Query 12 compares the personal rule with the 90-day baseline. The baseline reached 127 more buyers, and its September recall was 58.1% versus 45.9% in a separate historical test. Pilot the baseline for wider coverage and track net sales against a holdout. Exposure measures previous purchases, not guaranteed losses.
+
+## Power BI validation
+
+<details>
+<summary>View the original data model, country roles and France drill-through</summary>
+
+### Model relationships
+
+![Model relationships](images/model.jpg)
+
+Market filters sales, buyers and cohorts through different country definitions. A buyer who changes country can contribute sales to multiple markets while appearing under one latest market in the buyer table. Use transaction country for sales planning and check the latest market before assigning an account.
+
+### France only
+
+![France only](images/france.jpg)
+
+The France role returned £177,810.46 from 372 orders and showed 85 known buyers. The sales total matches MySQL query 8. Use this as a check that the country restriction reaches the sales cards before reviewing individual accounts.
+
+### United Kingdom only
+
+![United Kingdom only](images/uk.jpg)
+
+The UK role returned 17,142 of 18,950 orders (90.5%) and 84.4% of net sales. The UK accounts for a larger share of orders than revenue. Evaluate the pilot using both order frequency and net sales so that small repeat purchases do not distort the conclusion.
+
+### France review queue
+
+![France review queue](images/drill-france.jpg)
+
+Drilling through from France narrowed the combined list to 10 buyers with £9,202.25 in past net sales. This is the amount associated with flagged accounts within France. Review those ten histories before considering outreach and keep the market filter in place when checking the total.
+
+</details>
 
 ## Method
 
